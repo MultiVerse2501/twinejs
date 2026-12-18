@@ -26,9 +26,12 @@ jobs:
         uses: softprops/action-gh-release@v1
         with:
           draft: true
+          fail_on_unmatched_files: true
           files: |
-            dist/electron/twine-*.dmg
-            dist/electron/twine-*.exe
-            dist/electron/twine-*.zip
+            dist/electron/Twine-*-macOS.dmg
+            dist/electron/Twine-*-Windows-x64.exe
+            dist/electron/Twine-*-Windows-arm64.exe
+            dist/electron/Twine-*-Linux-*.zip
+            dist/twine-*-web.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

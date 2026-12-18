@@ -119,7 +119,7 @@
 		"postbuild:web": "cpy --cwd 'dist/web' './**' '../../electron-build/renderer'; cd dist && cross-replace zip -r twine-$npm_package_version-web.zip web && cd ..",
 		"build:electron": "npm-run-all --parallel build:web build:electron-main --serial build:electron-bundle",
 		"build:electron-main": "tsc --project tsconfig.electron.json",
-		"build:electron-bundle": "electron-builder --config electron-builder.config.js --linux --mac --windows --publish=never",
+		"build:electron-bundle": "electron-builder --config electron-builder.config.js --linux --mac --win nsis:x64 --publish=never && ELECTRON_BUILDER_7Z_FILTER=BCJ electron-builder --config electron-builder.config.js --win nsis:arm64 --publish=never",
 		"clean": "rimraf dist electron-build",
 		"e2e": "playwright test",
 		"lint": "eslint src",

@@ -19,7 +19,7 @@ jobs:
       - name: Install
         run: npm install
       - name: Test
-        run: npm run test
+        run: npm run test:coverage -- --maxWorkers=2
       - name: Build
         run: npm run build
       - name: Create draft release

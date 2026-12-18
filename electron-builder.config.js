@@ -81,11 +81,12 @@ module.exports = {
 	},
 	nsis: {
 		oneClick: false,
-		allowToChangeInstallationDirectory: true
+		allowToChangeInstallationDirectory: true,
+		buildUniversalInstaller: false
 	},
 	win: {
-		artifactName: `Twine-${pkg.version}-Windows.exe`,
+		artifactName: `Twine-${pkg.version}-Windows-\${arch}.exe`,
 		icon: `icons/app-${isPreview ? 'preview' : 'release'}-no-padding.ico`,
-		target: {arch: ['x64'], target: 'nsis'}
+		target: {arch: ['x64', 'arm64'], target: 'nsis'}
 	}
 };
